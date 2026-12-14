@@ -70,6 +70,27 @@ import CRT
     )
   }
 
+  @Test func availabilityTargetVersion() async throws {
+    var envVars = ProcessEnv.block
+    envVars["SWIFT_DRIVER_LD_EXEC"] = try ld.nativePathString(escaped: false)
+
+    var driver = try TestDriver(
+      args: [
+        "swiftc", "-c", "-target", "armv7-apple-ios6.0", "-availability-target-version", "17.0",
+        "foo.swift",
+      ],
+      env: envVars
+    )
+    let plannedJobs = try await driver.planBuild()
+    #expect(plannedJobs.count == 1)
+
+    #expect(plannedJobs[0].kind == .compile)
+    #expect(plannedJobs[0].commandLine.contains(.flag("-target")))
+    #expect(plannedJobs[0].commandLine.contains(.flag("armv7-apple-ios6.0")))
+    #expect(plannedJobs[0].commandLine.contains(.flag("-availability-target-version")))
+    #expect(plannedJobs[0].commandLine.contains(.flag("17.0")))
+  }
+
   @Test func targetVariant() async throws {
     var envVars = ProcessEnv.block
     envVars["SWIFT_DRIVER_LD_EXEC"] = try ld.nativePathString(escaped: false)

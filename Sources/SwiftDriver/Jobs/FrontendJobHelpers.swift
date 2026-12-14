@@ -127,6 +127,11 @@ extension Driver {
       commandLine.appendFlag(Triple(variant, normalizing: true).triple)
     }
 
+    if let availabilityVersion = parsedOptions.getLastArgument(.availabilityTargetVersion)?.asSingle {
+      commandLine.appendFlag(.availabilityTargetVersion)
+      commandLine.appendFlag(availabilityVersion)
+    }
+
     // Enable address top-byte ignored in the ARM64 backend.
     if targetTriple.arch == .aarch64 {
       commandLine.appendFlag(.Xllvm)
