@@ -267,9 +267,8 @@ public final class DarwinToolchain: Toolchain {
     // Check minimum supported OS versions. Note that Mac Catalyst falls into the iOS device case. The driver automatically uplevels the deployment target to iOS >= 13.1.
     let minVersions: [Triple.OS: (DarwinPlatform, Triple.Version)] = [
       .macosx: (.macOS, Triple.Version(10, 9, 0)),
-      // iOS is left out: a program that carries its own Swift runtime, which -bundled-swift-runtime says it does, decides
-      // for itself how old a release it runs on, and the frontend compiles for those releases. The runtime Revenant builds is
-      // for iOS 6.0.
+      // iOS is left out: where the system provides the Swift runtime of this release, which -current-swift-runtime says,
+      // the program decides for itself how old a release it runs on, and the frontend compiles for those releases.
       .tvos: (.tvOS(targetTriple._isSimulatorEnvironment ? .simulator : .device), Triple.Version(9, 0, 0)),
       .watchos: (.watchOS(targetTriple._isSimulatorEnvironment ? .simulator : .device), Triple.Version(2, 0, 0)),
       .visionos: (.visionOS(targetTriple._isSimulatorEnvironment ? .simulator : .device), Triple.Version(1, 0, 0))
